@@ -2,80 +2,291 @@
 
 ## KOR
 
-### 1. 사용자 관리
+### 프로젝트 목적
+
+여러 캘린더를 필요로 하거나 캘린더와 할 일 목록을 병행하여 사용해야 하는 상황에서 효율적으로 일정을 관리하기 위한 서비스 개발.
+
+### 요구 사항
+
+#### 소셜 캘린더 연동 기능
+
+- **구글 캘린더 등 소셜 캘린더 연동**: 사용자가 소셜 계정을 연동하여 구글 캘린더와 앱을 동기화할 수 있어야 한다.
+- **읽기/쓰기 권한**: 연동된 소셜 캘린더에서 이벤트를 읽고 쓰는 권한을 얻어야 한다.
+- **이벤트 조회 및 관리**: 연동된 캘린더 이벤트를 앱에서 조회하고 관리할 수 있어야 한다.
+
+#### 캘린더 기능
+
+- **여러 캘린더 생성**: 사용자는 앱 내에서 여러 캘린더를 생성할 수 있어야 한다.
+
+- 이벤트 관리
+
+  : 각 캘린더에는 이벤트를 추가, 수정, 삭제할 수 있는 기능이 있어야 한다.
+
+  - **이벤트 속성**: 시작일과 종료일, 시간, 제목, 설명, 반복 설정 등의 속성을 가질 수 있어야 한다.
+
+- **다양한 뷰 제공**: 이벤트는 일일, 주간, 월간 등 다양한 뷰에서 확인할 수 있어야 한다.
+
+- **캘린더 공유**: 사용자는 캘린더를 공유하고 다른 사용자와 공동으로 이벤트를 관리할 수 있어야 한다.
+
+#### 할 일 목록 기능
+
+- 할 일 목록 생성 및 관리
+
+  : 사용자는 앱 내에서 할 일 목록을 생성하고 관리할 수 있어야 한다.
+
+  - **할 일 속성**: 제목, 설명, 마감 기한, 우선순위 등의 속성을 가질 수 있어야 한다.
+  - **완료 여부**: 할 일은 완료 여부에 따라 구분되어야 하며, 완료된 항목은 별도로 확인할 수 있어야 한다.
+
+- **할 일 관리**: 사용자는 할 일을 추가, 수정, 삭제할 수 있어야 하며, 완료된 할 일을 다시 미완료 상태로 변경할 수 있어야 한다.
+
+#### 사용자 경험 (UX)
+
+- **사용자 인터페이스 (UI) 디자인**: 직관적이고 깔끔한 UI 디자인.
+- **사용자 온보딩**: 신규 사용자에게 시스템 사용법을 안내하는 온보딩 프로세스.
+
+#### 알림 및 통지
+
+- **푸시 알림**: 모바일과 웹 모두에서 푸시 알림을 지원.
+- **알림 설정 세분화**: 사용자가 알림 종류와 시점을 세분화하여 설정할 수 있도록 함.
+
+### 요구 사항 분석
+
+#### 1. 사용자 관리
 
 - **사용자 등록**: 새로운 사용자가 시스템에 등록할 수 있는 기능. 이름, 이메일, 비밀번호 입력.
 - **사용자 로그인**: 기존 사용자가 이메일과 비밀번호를 사용하여 로그인할 수 있는 기능.
 - **비밀번호 재설정**: 사용자가 비밀번호를 잊었을 때 이메일을 통해 비밀번호를 재설정할 수 있는 기능.
-- **사용자 프로필 관리**: 사용자가 자신의 프로필 정보를 조회, 수정할 수 있는 기능. (이름, 이메일, 프로필 사진 등)
+- **사용자 프로필 관리**: 사용자가 자신의 프로필 정보를 조회, 수정할 수 있는 기능.
+- **소셜 계정 통합**: 소셜 로그인 (구글, 페이스북 등)을 지원.
 
-### 2. 일정 관리
+#### 2. 일정 관리
 
-- **일정 생성**: 사용자가 새로운 일정을 생성할 수 있는 기능. (이름, 태그, 해시태그, 설명, 시작/종료 일시, 장소, 연관 작업 집합)
+- **일정 생성**: 사용자가 새로운 일정을 생성할 수 있는 기능.
 - **일정 조회**: 사용자가 자신의 일정을 목록이나 캘린더 형태로 조회할 수 있는 기능.
 - **일정 상세 조회**: 특정 일정을 선택하여 상세 정보를 조회할 수 있는 기능.
 - **일정 수정**: 사용자가 기존 일정을 수정할 수 있는 기능.
 - **일정 삭제**: 사용자가 기존 일정을 삭제할 수 있는 기능.
 - **일정 검색**: 사용자가 일정의 이름, 태그, 해시태그를 통해 일정을 검색할 수 있는 기능.
+- **일정 반복 기능**: 일정 생성 시 반복 옵션을 추가하여 주기적으로 반복되는 일정을 관리.
+- **일정 알림**: 사용자가 일정 시작 전에 알림을 받을 수 있는 기능.
+- **일정 공유**: 사용자가 다른 사용자와 일정을 공유할 수 있는 기능.
 
-### 3. 작업 집합 관리
+#### 3. 작업 집합 관리
 
-- **작업 집합 생성**: 사용자가 새로운 작업 집합을 생성할 수 있는 기능. (이름, 해시태그, 설명, 연관 일정)
+- **작업 집합 생성**: 사용자가 새로운 작업 집합을 생성할 수 있는 기능.
 - **작업 집합 조회**: 사용자가 자신의 작업 집합을 목록 형태로 조회할 수 있는 기능.
 - **작업 집합 상세 조회**: 특정 작업 집합을 선택하여 상세 정보를 조회할 수 있는 기능.
 - **작업 집합 수정**: 사용자가 기존 작업 집합을 수정할 수 있는 기능.
 - **작업 집합 삭제**: 사용자가 기존 작업 집합을 삭제할 수 있는 기능.
 
-### 4. 작업 관리
+#### 4. 작업 관리
 
-- **작업 생성**: 사용자가 새로운 작업을 생성할 수 있는 기능. (이름, 태그, 해시태그, 설명, 상태, 시작 일시, 연관 작업 집합)
+- **작업 생성**: 사용자가 새로운 작업을 생성할 수 있는 기능.
 - **작업 조회**: 사용자가 자신의 작업을 목록 형태로 조회할 수 있는 기능.
 - **작업 상세 조회**: 특정 작업을 선택하여 상세 정보를 조회할 수 있는 기능.
 - **작업 수정**: 사용자가 기존 작업을 수정할 수 있는 기능.
 - **작업 삭제**: 사용자가 기존 작업을 삭제할 수 있는 기능.
-- **작업 상태 변경**: 사용자가 작업의 상태를 변경할 수 있는 기능. (예: Todo → In Progress → Done)
+- **작업 상태 변경**: 사용자가 작업의 상태를 변경할 수 있는 기능.
 - **작업 검색**: 사용자가 작업의 이름, 태그, 해시태그를 통해 작업을 검색할 수 있는 기능.
+- **작업 우선 순위 설정 기능**: 사용자가 작업에 대한 우선 순위를 지정하여 관리할 수 있는 기능.
 
-### 5. 체크리스트 관리
+#### 5. 체크리스트 관리
 
-- **체크리스트 항목 생성**: 사용자가 특정 작업에 대해 새로운 체크리스트 항목을 추가할 수 있는 기능. (이름, 연관 작업, 체크 여부)
+- **체크리스트 항목 생성**: 사용자가 특정 작업에 대해 새로운 체크리스트 항목을 추가할 수 있는 기능.
 - **체크리스트 조회**: 사용자가 특정 작업에 대한 체크리스트 항목을 조회할 수 있는 기능.
 - **체크리스트 항목 수정**: 사용자가 체크리스트 항목을 수정할 수 있는 기능.
 - **체크리스트 항목 삭제**: 사용자가 체크리스트 항목을 삭제할 수 있는 기능.
 - **체크리스트 항목 체크/체크 해제**: 사용자가 체크리스트 항목을 체크하거나 체크 해제할 수 있는 기능.
 
-### 6. 루틴 관리
+#### 6. 루틴 관리
 
-- **루틴 생성**: 사용자가 새로운 루틴을 생성할 수 있는 기능. (이름, 태그, 해시태그, 설명, 요일/주기)
+- **루틴 생성**: 사용자가 새로운 루틴을 생성할 수 있는 기능.
 - **루틴 조회**: 사용자가 자신의 루틴을 목록 형태로 조회할 수 있는 기능.
 - **루틴 상세 조회**: 특정 루틴을 선택하여 상세 정보를 조회할 수 있는 기능.
 - **루틴 수정**: 사용자가 기존 루틴을 수정할 수 있는 기능.
 - **루틴 삭제**: 사용자가 기존 루틴을 삭제할 수 있는 기능.
 - **루틴 실행 기록**: 사용자가 루틴의 실행 내역을 기록하고 조회할 수 있는 기능.
+- **루틴 알림**: 사용자가 루틴 시작 전에 알림을 받을 수 있는 기능.
 
-### 7. 태그 관리
+#### 7. 태그 관리
 
-- **태그 생성**: 사용자가 새로운 태그를 생성할 수 있는 기능. (이름, 해시태그, 설명)
+- **태그 생성**: 사용자가 새로운 태그를 생성할 수 있는 기능.
 - **태그 조회**: 사용자가 자신의 태그를 목록 형태로 조회할 수 있는 기능.
 - **태그 수정**: 사용자가 기존 태그를 수정할 수 있는 기능.
 - **태그 삭제**: 사용자가 기존 태그를 삭제할 수 있는 기능.
 
-### 8. 해시태그 관리
+#### 8. 해시태그 관리
 
-- **해시태그 생성**: 사용자가 새로운 해시태그를 생성할 수 있는 기능. (이름)
+- **해시태그 생성**: 사용자가 새로운 해시태그를 생성할 수 있는 기능.
 - **해시태그 조회**: 사용자가 자신의 해시태그를 목록 형태로 조회할 수 있는 기능.
 - **해시태그 수정**: 사용자가 기존 해시태그를 수정할 수 있는 기능.
 - **해시태그 삭제**: 사용자가 기존 해시태그를 삭제할 수 있는 기능.
 
-### 9. 알림 및 통지
+#### 9. PLUS 기능
 
+- **통계 및 리포트 기능**: 사용자의 작업 및 루틴에 대한 통계 및 리포트를 생성하여 생산성을 추적하고 개선할 수 있는 기능.
+  - 일정 보고서
+  - 작업 보고서
+  - 루틴 보고서
 - **일정 알림**: 사용자가 일정 시작 전에 알림을 받을 수 있는 기능.
 - **작업 알림**: 사용자가 작업 시작 전에 알림을 받을 수 있는 기능.
 - **루틴 알림**: 사용자가 루틴 시작 전에 알림을 받을 수 있는 기능.
 - **이메일 알림**: 중요한 이벤트에 대해 사용자가 이메일 알림을 받을 수 있는 기능.
+- **푸시 알림**: 모바일과 웹 모두에서 푸시 알림을 지원.
+- **작업 우선 순위 설정 기능**: 사용자가 작업에 대한 우선 순위를 지정하여 관리할 수 있는 기능.
+- **일정 공유 기능**: 사용자가 다른 사용자와 일정을 공유할 수 있는 기능.
+- **심화된 통계 분석**: 사용자의 생산성을 높일 수 있는 심화된 데이터 분석 제공.
+- **시각적 리포트**: 그래프와 차트를 사용하여 리포트를 시각적으로 제공.
+- **사용자 피드백 시스템**: 사용자 피드백을 수집할 수 있는 시스템 구축.
 
-### 10. 보고서 및 분석
+## ENG
 
-- **일정 보고서**: 사용자가 특정 기간 동안의 일정 보고서를 조회할 수 있는 기능.
-- **작업 보고서**: 사용자가 특정 기간 동안의 작업 보고서를 조회할 수 있는 기능.
-- **루틴 보고서**: 사용자가 특정 기간 동안의 루틴 실행 내역을 조회할 수 있는 기능.
+### Project Purpose
+
+Develop a service to efficiently manage schedules in situations where multiple calendars are needed or where calendars and to-do lists need to be used concurrently.
+
+### Requirements
+
+#### Social Calendar Integration
+
+- **Integration with Social Calendars (e.g., Google Calendar)**: Users should be able to sync their Google Calendar with the app by linking their social accounts.
+- **Read/Write Permissions**: The app must obtain read and write permissions for the linked social calendars.
+- **Event Viewing and Management**: Users should be able to view and manage events from the linked calendars within the app.
+
+#### Calendar Features
+
+- **Multiple Calendar Creation**: Users should be able to create multiple calendars within the app.
+
+- Event Management
+
+  : Each calendar should support adding, editing, and deleting events.
+
+  - **Event Attributes**: Events should have attributes such as start and end dates, time, title, description, and recurrence settings.
+
+- **Various Views**: Events should be viewable in daily, weekly, and monthly views.
+
+- **Calendar Sharing**: Users should be able to share calendars and collaboratively manage events with others.
+
+#### To-Do List Features
+
+- To-Do List Creation and Management
+
+  : Users should be able to create and manage to-do lists within the app.
+
+  - **To-Do Attributes**: To-dos should have attributes such as title, description, due date, and priority.
+  - **Completion Status**: To-dos should be distinguished by their completion status, with completed items viewable separately.
+
+- **To-Do Management**: Users should be able to add, edit, and delete to-dos, as well as change the status of completed to-dos back to incomplete.
+
+#### User Experience (UX)
+
+- **User Interface (UI) Design**: The app should feature an intuitive and clean UI design.
+- **User Onboarding**: A process to guide new users through the system usage should be implemented.
+
+#### Notifications and Alerts
+
+- **Push Notifications**: The app should support push notifications on both mobile and web platforms.
+- **Granular Notification Settings**: Users should be able to configure notifications in detail, specifying types and timings.
+
+### Requirements Analysis
+
+#### 1. User Management
+
+- **User Registration**: New users should be able to register with the system by providing their name, email, and password.
+- **User Login**: Existing users should be able to log in using their email and password.
+- **Password Reset**: Users should be able to reset their password via email if forgotten.
+- **User Profile Management**: Users should be able to view and edit their profile information.
+- **Social Account Integration**: Support for social logins (e.g., Google, Facebook).
+
+#### 2. Schedule Management
+
+- **Schedule Creation**: Users should be able to create new schedules.
+- **Schedule Viewing**: Users should be able to view their schedules in a list or calendar format.
+- **Schedule Detail Viewing**: Users should be able to select and view detailed information of specific schedules.
+- **Schedule Editing**: Users should be able to edit existing schedules.
+- **Schedule Deletion**: Users should be able to delete existing schedules.
+- **Schedule Search**: Users should be able to search schedules by name, tag, or hashtag.
+- **Schedule Recurrence**: Support for adding recurrence options when creating schedules to manage periodic events.
+- **Schedule Alerts**: Users should receive notifications before a schedule starts.
+- **Schedule Sharing**: Users should be able to share schedules with others.
+
+#### 3. Task Group Management
+
+- **Task Group Creation**: Users should be able to create new task groups.
+- **Task Group Viewing**: Users should be able to view their task groups in a list format.
+- **Task Group Detail Viewing**: Users should be able to select and view detailed information of specific task groups.
+- **Task Group Editing**: Users should be able to edit existing task groups.
+- **Task Group Deletion**: Users should be able to delete existing task groups.
+
+#### 4. Task Management
+
+- **Task Creation**: Users should be able to create new tasks.
+- **Task Viewing**: Users should be able to view their tasks in a list format.
+- **Task Detail Viewing**: Users should be able to select and view detailed information of specific tasks.
+- **Task Editing**: Users should be able to edit existing tasks.
+- **Task Deletion**: Users should be able to delete existing tasks.
+- **Task Status Change**: Users should be able to change the status of tasks.
+- **Task Search**: Users should be able to search tasks by name, tag, or hashtag.
+- **Task Priority Setting**: Users should be able to assign priority levels to tasks for better management.
+
+#### 5. Checklist Management
+
+- **Checklist Item Creation**: Users should be able to add new checklist items to specific tasks.
+- **Checklist Viewing**: Users should be able to view checklist items for specific tasks.
+- **Checklist Item Editing**: Users should be able to edit checklist items.
+- **Checklist Item Deletion**: Users should be able to delete checklist items.
+- **Checklist Item Checking/Unchecking**: Users should be able to check or uncheck checklist items.
+
+#### 6. Routine Management
+
+- **Routine Creation**: Users should be able to create new routines.
+- **Routine Viewing**: Users should be able to view their routines in a list format.
+- **Routine Detail Viewing**: Users should be able to select and view detailed information of specific routines.
+- **Routine Editing**: Users should be able to edit existing routines.
+- **Routine Deletion**: Users should be able to delete existing routines.
+- **Routine Execution Records**: Users should be able to record and view the execution history of routines.
+- **Routine Alerts**: Users should receive notifications before a routine starts.
+
+#### 7. Tag Management
+
+- **Tag Creation**: Users should be able to create new tags.
+- **Tag Viewing**: Users should be able to view their tags in a list format.
+- **Tag Editing**: Users should be able to edit existing tags.
+- **Tag Deletion**: Users should be able to delete existing tags.
+
+#### 8. Hashtag Management
+
+- **Hashtag Creation**: Users should be able to create new hashtags.
+- **Hashtag Viewing**: Users should be able to view their hashtags in a list format.
+- **Hashtag Editing**: Users should be able to edit existing hashtags.
+- **Hashtag Deletion**: Users should be able to delete existing hashtags.
+
+#### 9. PLUS Features
+
+- Statistics and Reports
+
+  : Generate statistics and reports on users' tasks and routines to track and improve productivity.
+
+  - Schedule Reports
+  - Task Reports
+  - Routine Reports
+
+- **Schedule Alerts**: Users should receive notifications before a schedule starts.
+
+- **Task Alerts**: Users should receive notifications before a task starts.
+
+- **Routine Alerts**: Users should receive notifications before a routine starts.
+
+- **Email Notifications**: Users should receive email notifications for important events.
+
+- **Push Notifications**: Support push notifications on both mobile and web platforms.
+
+- **Task Priority Setting**: Users should be able to assign priority levels to tasks for better management.
+
+- **Schedule Sharing**: Users should be able to share schedules with others.
+
+- **Advanced Analytics**: Provide in-depth data analysis to enhance user productivity.
+
+- **Visual Reports**: Provide visual reports using graphs and charts.
+
+- **User Feedback System**: Implement a system to collect user feedback.
