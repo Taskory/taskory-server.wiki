@@ -30,18 +30,17 @@
    - description: 작업에 대한 추가 설명 또는 메모
    - status: 작업의 상태 (Todo, InProgress, Done 등)
    - datetime_start: 작업의 시작 일시
-4. Checklist 테이블
+4. **Checklist 테이블**
    1. id: 체크의 고유 식별자
    2. parent_user: 체크를 생성한 사용자의 식별자
    3. title: 체크의 이름
    4. parent_task: 해당 체크와 연관된 작업의 식별자
-   5. checked - boolean: 체크 여부
+   5. isChecked - boolean: 체크 여부
 5. **Routine 테이블**:
    - id: 루틴의 고유 식별자
    - parent_user: 루틴을 생성한 사용자의 식별자
    - title: 루틴의 이름
    - tag: 루틴에 대한 태그 또는 카테고리
-   - hashtag: 루틴의 해시태그
    - description: 루틴에 대한 추가 설명 또는 메모
    - days: 루틴이 발생하는 요일 또는 주기
 6. **Tag 테이블**:
