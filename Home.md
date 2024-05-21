@@ -1,7 +1,3 @@
-# HOME
-
-
-
 ## 🌟 About the project
 
 ### 📷 Screenshots
