@@ -54,8 +54,13 @@
 
    - username: 사용자의 id or email
 
+   - social_account: 사용자가 연동한 소셜 계정 정보
+   
    - password
-9. Social  
+9. SocialAccount
    - id: 소셜 연동 계정의 고유 식별자
+   - subid: 소셜 연동에서 제공하는 고유 id
+   - user_id: 사용자의 고유 id
    - username: 소셜 계정의 이메일 및 ID
+   - name: 소셜 계정에서의 사용자의 이름
    - provider: 소셜 제공자(ex. google, facebook)
