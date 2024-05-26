@@ -1,4 +1,69 @@
-# Git Commit Convention
+## ENG
+
+### Commit Strategy
+
+#### Commit message format
+
+```
+<Type>: <Title>
+
+<Body>
+
+<Footer>
+```
+
+##### **Type**
+
+**feat**: Add a new feature
+
+**fix**: Fix a bug
+
+**docs**: Modify documentation
+
+**style**: Code formatting (modifications like spaces, colons, without changing logic)
+
+**refactor**: Refactor code (improve code structure without changing functionality)
+
+**perf**: Improve performance
+
+**test**: Add or modify tests
+
+**chore**: Modify build process or auxiliary tools (no production code change)
+
+**revert**: Revert a previous commit
+
+ex)
+
+```
+feat: Add user login feature
+
+Added functionality for users to log in with email and password.
+Authentication is handled using JWT tokens.
+```
+
+### Branch Strategy
+
+#### Branch types
+
+**main branch:** The branch that always contains a deployable state
+
+**feature branch:** Branch for developing new features or improvements (feature/feature-description)
+
+- Example: feature/login
+
+**bugfix branch:** Branch for fixing bugs (bugfix/bug-description)
+
+- Example: bugfix/fix-login-error
+
+**hotfix branch:** Branch for handling urgent bug fixes (hotfix/bug-description)
+
+- Example: hotfix/fix-critical-bug
+
+#### Code style
+
+Use SonarLint for code style enforcement.
+
+## KOR
 
 ### 커밋 전략
 

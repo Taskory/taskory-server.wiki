@@ -1,3 +1,210 @@
+## ENG
+
+**1. Overview**
+
+This document details the system architecture design of a schedule and to-do list management application. The system is designed to efficiently manage multiple calendars and to-do lists, based on a multi-layered architecture to meet various user requirements.
+
+**2. Architecture Overview**
+
+The system follows a multi-layered architecture based on the client-server model. The main components are as follows:
+
+1. **Frontend (Client)**
+
+2. **Backend (Server)**
+
+3. **Database**
+
+4. **Third-Party API**
+
+5. **Notification Service**
+
+Each component is designed independently and communicates via REST APIs.
+
+**3. System Components**
+
+**3.1 Frontend**
+
+- **Tech Stack**: React (TypeScript), HTML, TailwindCSS
+
+- Features:
+
+  - Provides the user interface
+
+  - Visual management of calendars and to-do lists
+
+  - User authentication and authorization
+
+  - Communication with the backend via REST API
+
+  - Push notifications and real-time updates
+
+**3.2 Backend**
+
+- **Tech Stack**: Java (Spring Boot)
+
+- Features:
+
+  - User authentication and authorization
+
+  - Management of calendars and to-do lists
+
+  - Communication with the database
+
+  - Integration with third-party APIs (e.g., Google Calendar)
+
+  - Communication with the notification service
+
+  - Provides REST APIs
+
+**3.3 Database**
+
+- **Tech Stack**: MariaDB
+
+- Features:
+
+  - Storage and management of user data
+
+  - Storage of calendar and to-do list data
+
+  - Management of routines, tags, and hashtags data
+
+  - Indexing and query optimization
+
+**3.4 Third-Party API**
+
+- **Components**: Google Calendar API, Facebook API, etc.
+
+- Features:
+
+  - Social calendar integration
+
+  - Authentication and data synchronization with external services
+
+**3.5 Notification Service**
+
+- **Tech Stack**: Firebase Cloud Messaging (FCM)
+
+- Features:
+
+  - Sending push notifications
+
+  - Sending email notifications
+
+  - Management of notification settings
+
+**4. Detailed Architecture**
+
+**4.1 Frontend**
+
+The frontend directly interacts with users and is developed as a Single Page Application (SPA) using React and TypeScript.
+
+- Structure:
+
+  - **Components**: Basic units forming the UI
+
+  - **Pages**: Pages corresponding to specific routes
+
+  - **Services**: API calls and data management
+
+  - **State Management**: Global state management using Redux or Context API
+
+  - **Routing**: Client-side routing using React Router
+
+  - **Styles**: Styling using TailwindCSS, DaisyUI
+
+**4.2 Backend**
+
+The backend is developed using Spring Boot and provides RESTful APIs. It is designed with a modular structure for each functionality.
+
+- Structure:
+
+  - **Controller**: Handles HTTP requests and calls appropriate services
+
+  - **Service**: Processes business logic
+
+  - **Repository**: Interacts with the database
+
+  - **Entity**: Classes mapping to database tables
+
+  - **DTO**: Data Transfer Objects
+
+  - **Security**: Authentication and authorization using Spring Security
+
+**4.3 Database**
+
+The database uses MariaDB and is designed based on a relational data model.
+
+- Table Structure:
+
+  - **User**: User information (ID, name, email, password hash, social account info, etc.)
+
+  - **Event**: Event information (ID, calendar ID, title, description, start date, end date, recurrence settings, etc.)
+
+  - **Task Group**: To-do list information (ID, user ID, name, description, etc.)
+
+  - **Task**: Individual to-do information (ID, list ID, title, description, due date, priority, completion status, etc.)
+  - **Check**: Detailed checklist for tasks (ID, title, check status, parent task)
+
+  - **Routine**: Routine information (ID, user ID, name, description, frequency, notification settings, etc.)
+
+  - **Tag**: Tag information (ID, user ID, name, etc.)
+
+  - **Hashtag**: Hashtag information (ID, user ID, name, etc.)
+
+  - **Notification**: Notification information (ID, user ID, type, message, send time, etc.)
+
+**4.4 Third-Party API Integration**
+
+Third-party API integration handles authentication using OAuth2 and synchronizes data with services like Google Calendar API.
+
+- Structure:
+
+  - **OAuth2 Client**: Handles authentication (manages access tokens and refresh tokens)
+
+  - **API Client**: Calls third-party APIs
+
+  - **Sync Service**: Data synchronization logic (sync cycles, reflecting changes, etc.)
+
+**4.5 Notification Service**
+
+The notification service uses FCM to send push notifications, and emails are sent via an SMTP server.
+
+- Structure:
+
+  - **Notification Service**: Handles notification logic (push and email)
+
+  - **Push Notification**: Push notifications via FCM
+
+  - **Email Notification**: Email notifications via SMTP (to be implemented)
+
+  - **Notification Settings**: Manages user notification settings
+
+**5. System Communication**
+
+Each component communicates via REST APIs, with the main communication flows as follows:
+
+1. Frontend <-> Backend:
+
+- User authentication (login, signup, password reset, etc.)
+
+- CRUD operations for calendars and to-do lists
+
+- Notification settings and reception
+
+2.	Backend <-> Database:
+
+- Data storage and retrieval (users, events, schedules, to-do lists, etc.)
+
+3. Backend <-> Third-Party API:
+
+- Social calendar synchronization (OAuth2 authentication, API calls, etc.)
+
+4. Backend <-> Notification Service:
+
+- Notification sending requests (push and email)
+
+## KOR
+
 #### 1. 개요
 
 이 문서는 일정 및 할 일 관리 애플리케이션의 시스템 구조 설계를 기술합니다. 본 시스템은 여러 캘린더와 할 일 목록을 효율적으로 관리하기 위해 설계되었으며, 다양한 사용자 요구사항을 충족하기 위한 다층 아키텍처를 기반으로 합니다.
