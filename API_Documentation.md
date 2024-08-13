@@ -1,18 +1,16 @@
 # API Documentation
 
-## EventController
-
-### Base URL
+## Base URL
 
 The base URL for all event-related endpoints is:
 
 ```
-bash
-
 {BASE_URL}/event
 ```
 
 Replace `{BASE_URL}` with your application's actual base URL.
+
+## EventController
 
 ### Endpoints
 
@@ -313,17 +311,9 @@ axios.get(`${BASE_URL}/event/all`);
 ]
 ```
 
+-----
+
 ## TagController
-
-### Base URL
-
-The base URL for all tag-related endpoints is:
-
-```
-{BASE_URL}/api/tags
-```
-
-Replace `{BASE_URL}` with your application's actual base URL.
 
 ### Endpoints
 
@@ -496,3 +486,177 @@ axios.put(`${BASE_URL}/api/tags/1`, {
 ```
 axios.delete(`${BASE_URL}/api/tags/1`);
 ```
+
+-----
+
+## HashtagController
+
+### Endpoints
+
+#### 1. Create a New Hashtag
+
+**URL:** `POST /hashtags`
+
+**Description:** Creates a new hashtag for the authenticated user.
+
+**Request Body:**
+
+- 
+
+  ```
+  SaveHashtagRequest
+  ```
+
+   object containing:
+
+  - `title` (string, required): The title of the hashtag.
+
+**Response:**
+
+- **200 OK**: Returns the created `HashtagResponse` object.
+- **403 Forbidden**: If the user is not authenticated.
+- **400 Bad Request**: If the request body is invalid.
+
+**Example Request:**
+
+```
+axios.post(`${BASE_URL}/hashtags`, {
+  title: "NewHashtag"
+});
+```
+
+**Example Response:**
+
+```
+{
+  "id": 1,
+  "title": "NewHashtag"
+}
+```
+
+#### 2. Get Hashtag by ID
+
+**URL:** `GET /hashtags/{id}`
+
+**Description:** Retrieves a hashtag by its ID.
+
+**Path Variables:**
+
+- `id` (Long, required): The ID of the hashtag to retrieve.
+
+**Response:**
+
+- **200 OK**: Returns the `HashtagResponse` object with the specified ID.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the hashtag with the specified ID does not exist.
+
+**Example Request:**
+
+```
+axios.get(`${BASE_URL}/hashtags/1`);
+```
+
+**Example Response:**
+
+```
+{
+  "id": 1,
+  "title": "Important"
+}
+```
+
+#### 3. Get All Hashtags for a User
+
+**URL:** `GET /hashtags`
+
+**Description:** Retrieves all hashtags associated with the authenticated user.
+
+**Response:**
+
+- **200 OK**: Returns a list of `HashtagResponse` objects.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the user does not exist.
+
+**Example Request:**
+
+```
+axios.get(`${BASE_URL}/hashtags`);
+```
+
+**Example Response:**
+
+```
+[
+  {
+    "id": 1,
+    "title": "Important"
+  },
+  {
+    "id": 2,
+    "title": "Work"
+  }
+]
+```
+
+#### 4. Update a Hashtag by ID
+
+**URL:** `PUT /hashtags/{id}`
+
+**Description:** Updates an existing hashtag by its ID.
+
+**Path Variables:**
+
+- `id` (Long, required): The ID of the hashtag to update.
+
+**Request Body:**
+
+- `SaveHashtagRequest` object (see Create a New Hashtag).
+
+**Response:**
+
+- **200 OK**: Returns the updated `HashtagResponse` object.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the hashtag with the specified ID does not exist.
+
+**Example Request:**
+
+```
+axios.put(`${BASE_URL}/hashtags/1`, {
+  title: "UpdatedHashtag"
+});
+```
+
+**Example Response:**
+
+```
+{
+  "id": 1,
+  "title": "UpdatedHashtag"
+}
+```
+
+#### 5. Delete a Hashtag by ID
+
+**URL:** `DELETE /hashtags/{id}`
+
+**Description:** Deletes a hashtag by its ID.
+
+**Path Variables:**
+
+- `id` (Long, required): The ID of the hashtag to delete.
+
+**Response:**
+
+- **204 No Content**: If the hashtag is successfully deleted.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the hashtag with the specified ID does not exist.
+
+**Example Request:**
+
+```
+javascript
+코드 복사
+axios.delete(`${BASE_URL}/hashtags/1`);
+```
+
+------
