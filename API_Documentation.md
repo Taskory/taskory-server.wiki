@@ -313,3 +313,186 @@ axios.get(`${BASE_URL}/event/all`);
 ]
 ```
 
+## TagController
+
+### Base URL
+
+The base URL for all tag-related endpoints is:
+
+```
+{BASE_URL}/api/tags
+```
+
+Replace `{BASE_URL}` with your application's actual base URL.
+
+### Endpoints
+
+#### 1. Save a New Tag
+
+**URL:** `POST /api/tags`
+
+**Description:** Creates a new tag for the authenticated user.
+
+**Request Body:**
+
+- ```
+  SaveTagRequest
+  ```
+
+   object containing:
+
+  - `title` (string, required): The title of the tag.
+  - `color` (Color, required): The color associated with the tag.
+
+**Response:**
+
+- **200 OK**: Returns the created `TagResponse` object.
+- **403 Forbidden**: If the user is not authenticated.
+- **400 Bad Request**: If the request body is invalid.
+
+**Example Request:**
+
+```
+axios.post(`${BASE_URL}/api/tags`, {
+  title: "New Tag",
+  color: { r: 255, g: 87, b: 51 }
+});
+```
+
+**Example Response:**
+
+```
+{
+  "id": 1,
+  "title": "New Tag",
+  "color": { "r": 255, "g": 87, "b": 51 }
+}
+```
+
+#### 2. Get Tag by ID
+
+**URL:** `GET /api/tags/{id}`
+
+**Description:** Retrieves a tag by its ID.
+
+**Path Variables:**
+
+- `id` (Long, required): The ID of the tag to retrieve.
+
+**Response:**
+
+- **200 OK**: Returns the `TagResponse` object with the specified ID.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the tag with the specified ID does not exist.
+
+**Example Request:**
+
+```
+axios.get(`${BASE_URL}/api/tags/1`);
+```
+
+**Example Response:**
+
+```
+{
+  "id": 1,
+  "title": "Work",
+  "color": { "r": 255, "g": 87, "b": 51 }
+}
+```
+
+#### 3. Get All Tags for the Authenticated User
+
+**URL:** `GET /api/tags`
+
+**Description:** Retrieves all tags associated with the authenticated user.
+
+**Response:**
+
+- **200 OK**: Returns a list of `TagResponse` objects.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the user does not exist.
+
+**Example Request:**
+
+```
+axios.get(`${BASE_URL}/api/tags`);
+```
+
+**Example Response:**
+
+```
+[
+  {
+    "id": 1,
+    "title": "Work",
+    "color": { "r": 255, "g": 87, "b": 51 }
+  },
+  {
+    "id": 2,
+    "title": "Personal",
+    "color": { "r": 51, "g": 102, "b": 255 }
+  }
+]
+```
+
+#### 4. Update a Tag by ID
+
+**URL:** `PUT /api/tags/{id}`
+
+**Description:** Updates an existing tag by its ID.
+
+**Path Variables:**
+
+- `id` (Long, required): The ID of the tag to update.
+
+**Request Body:**
+
+- `SaveTagRequest` object (see Save a New Tag).
+
+**Response:**
+
+- **200 OK**: Returns the updated `TagResponse` object.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the tag with the specified ID does not exist.
+
+**Example Request:**
+
+```
+axios.put(`${BASE_URL}/api/tags/1`, {
+  title: "Updated Tag",
+  color: { r: 51, g: 153, b: 102 }
+});
+```
+
+**Example Response:**
+
+```
+{
+  "id": 1,
+  "title": "Updated Tag",
+  "color": { "r": 51, "g": 153, "b": 102 }
+}
+```
+
+#### 5. Delete a Tag by ID
+
+**URL:** `DELETE /api/tags/{id}`
+
+**Description:** Deletes a tag by its ID.
+
+**Path Variables:**
+
+- `id` (Long, required): The ID of the tag to delete.
+
+**Response:**
+
+- **204 No Content**: If the tag is successfully deleted.
+- **403 Forbidden**: If the user is not authenticated.
+- **404 Not Found**: If the tag with the specified ID does not exist.
+
+**Example Request:**
+
+```
+axios.delete(`${BASE_URL}/api/tags/1`);
+```
